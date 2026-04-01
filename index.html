@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>System Alert</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: black;
+      color: #00ff00;
+      margin-top: 40px;
+    }
+    #battery {
+      font-size: 45px;
+      margin: 20px;
+    }
+    .red {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+<h2 id="user">Initializing...</h2>
+<h1>🔍 System Scan</h1>
+<p id="hack">Connecting...</p>
+
+<div id="battery">Battery: 100%</div>
+<p id="status">Status: Safe</p>
+
+<audio id="alarm" src="https://www.soundjay.com/buttons/beep-07.wav"></audio>
+
+<script>
+let name = prompt("Enter your name to continue:");
+document.getElementById("user").innerText = "User: " + name;
+
+let hackMessages = [
+  "Accessing device...",
+  "Bypassing security...",
+  "Injecting malware...",
+  "Tracking location...",
+  "Uploading data..."
+];
+
+let i = 0;
+
+function hackPhase() {
+  if (i < hackMessages.length) {
+    document.getElementById("hack").innerText = hackMessages[i];
+    i++;
+    navigator.vibrate([200, 100, 200]); // vibration
+    setTimeout(hackPhase, 1200);
+  } else {
+    startBatteryDrain();
+  }
+}
+
+let battery = 100;
+
+function startBatteryDrain() {
+  document.getElementById("hack").innerText = "⚠️ SYSTEM COMPROMISED";
+  document.getElementById("alarm").play();
+
+  function drain() {
+    battery--;
+    document.getElementById("battery").innerText = "Battery: " + battery + "%";
+
+    if (battery < 30) {
+      document.getElementById("battery").classList.add("red");
+      document.getElementById("status").innerText = "⚠️ Critical battery!";
+    }
+
+    if (battery < 15) {
+      document.body.style.backgroundColor = "darkred";
+      document.getElementById("status").innerText = "🔥 Device overheating!";
+      navigator.vibrate([300, 100, 300]);
+    }
+
+    if (battery <= 0) {
+      document.body.innerHTML = "<h1>📴 Shutting down...</h1>";
+      setTimeout(() => {
+        document.body.innerHTML = "<h1>😂 GOT YOU " + name + "!</h1><p>April Fool 😎</p>";
+      }, 3000);
+      return;
+    }
+
+    setTimeout(drain, 120);
+  }
+
+  drain();
+}
+
+setTimeout(hackPhase, 1500);
+</script>
+
+</body>
+</html>
